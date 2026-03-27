@@ -44,7 +44,7 @@ To see the generated output, jump to: [Project Architecture](#project-architectu
 
 ### Prompt 1
 
-> Create a dbt project named custom_dbt_demo1 inside /mnt/c/Users/U493249/My Workspace/CLISetup/ that uses these source tables from CUSTOM_DBT.TPCH_SF1 — ORDERS, CUSTOMER, NATION, LINEITEM, and REGION — to build a Commerce Analytics pipeline analyzing customer order performance by market segment and region. Ensure there is a staging model for every source table. Using the raw order, customer, and geography data, build a model that calculates total net revenue, total orders, and average order value by market segment and region. Add appropriate tests, do a dbt build, validate the output, and generate a shareable HTML summary of the results. The source database CUSTOM_DBT already exists — do not create it. Output all models to a new schema DBT_ANALYTICS inside CUSTOM_DBT. Don't create a profiles.yml file in the project, I already have a connection to Snowflake via ~/.dbt. When you do a dbt run with the dbt CLI, use --target dev.
+> Create a dbt project named custom_dbt_demo1 inside /mnt/c/Users/[profile name - update this value]/My Workspace/CLISetup/ that uses these source tables from CUSTOM_DBT.TPCH_SF1 — ORDERS, CUSTOMER, NATION, LINEITEM, and REGION — to build a Commerce Analytics pipeline analyzing customer order performance by market segment and region. Ensure there is a staging model for every source table. Using the raw order, customer, and geography data, build a model that calculates total net revenue, total orders, and average order value by market segment and region. Add appropriate tests, do a dbt build, validate the output, and generate a shareable HTML summary of the results. The source database CUSTOM_DBT already exists — do not create it. Output all models to a new schema DBT_ANALYTICS inside CUSTOM_DBT. Don't create a profiles.yml file in the project, I already have a connection to Snowflake via ~/.dbt. When you do a dbt run with the dbt CLI, use --target dev.
 
 #### How Cortex Code Decomposed This Prompt
 
@@ -448,7 +448,7 @@ This is the one place a test intentionally uses `{{ source() }}` instead of `{{ 
 
 ### Prompt 4
 
-> Generate and serve an interactive lineage diagram for my dbt project at /mnt/c/Users/U493249/My Workspace/CLISetup/custom_dbt_demo1 by running: cd "/mnt/c/Users/U493249/My Workspace/CLISetup/custom_dbt_demo1" && dbt docs generate && dbt docs serve. This opens the full DAG at http://localhost:8080 showing sources (TPCH_SF1 tables) through staging, intermediate, and mart models with all ref() and source() dependencies as directed edges. The diagram is auto-generated from the project manifest — no manual maintenance needed.
+> Generate and serve an interactive lineage diagram for my dbt project at /mnt/c/Users/<Profile-Name>/My Workspace/CLISetup/custom_dbt_demo1 by running: cd "/mnt/c/Users/<Profile-Name>/My Workspace/CLISetup/custom_dbt_demo1" && dbt docs generate && dbt docs serve. This opens the full DAG at http://localhost:8080 showing sources (TPCH_SF1 tables) through staging, intermediate, and mart models with all ref() and source() dependencies as directed edges. The diagram is auto-generated from the project manifest — no manual maintenance needed.
 
 #### How Cortex Code Decomposed This Prompt
 
