@@ -1,4 +1,4 @@
-# dbt Snowflake Commerce Analytics — Quickstart
+# dbt Snowflake Commerce Analytics using CortexCode CLI — Quickstart
 
 Build a complete analytics pipeline on Snowflake using dbt, from raw TPC-H benchmark data to business-ready mart tables — with full test coverage and interactive lineage.
 
