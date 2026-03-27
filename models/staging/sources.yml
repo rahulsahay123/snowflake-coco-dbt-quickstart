@@ -1,0 +1,160 @@
+version: 2
+
+sources:
+  - name: tpch
+    database: CUSTOM_DBT
+    schema: TPCH_SF1
+    tables:
+      - name: ORDERS
+        description: "Customer orders with pricing and status"
+        columns:
+          - name: O_ORDERKEY
+            description: "Primary key of the order"
+          - name: O_CUSTKEY
+            description: "Foreign key to CUSTOMER"
+          - name: O_ORDERSTATUS
+            description: "Order status flag"
+          - name: O_TOTALPRICE
+            description: "Total price of the order"
+          - name: O_ORDERDATE
+            description: "Date the order was placed"
+          - name: O_ORDERPRIORITY
+            description: "Priority level of the order"
+          - name: O_CLERK
+            description: "Clerk who handled the order"
+          - name: O_SHIPPRIORITY
+            description: "Shipping priority"
+          - name: O_COMMENT
+            description: "Order comment"
+
+      - name: CUSTOMER
+        description: "Customer master data"
+        columns:
+          - name: C_CUSTKEY
+            description: "Primary key of the customer"
+          - name: C_NAME
+            description: "Customer name"
+          - name: C_ADDRESS
+            description: "Customer address"
+          - name: C_NATIONKEY
+            description: "Foreign key to NATION"
+          - name: C_PHONE
+            description: "Customer phone number"
+          - name: C_ACCTBAL
+            description: "Account balance"
+          - name: C_MKTSEGMENT
+            description: "Market segment"
+          - name: C_COMMENT
+            description: "Customer comment"
+
+      - name: NATION
+        description: "Nation reference data"
+        columns:
+          - name: N_NATIONKEY
+            description: "Primary key of the nation"
+          - name: N_NAME
+            description: "Nation name"
+          - name: N_REGIONKEY
+            description: "Foreign key to REGION"
+          - name: N_COMMENT
+            description: "Nation comment"
+
+      - name: LINEITEM
+        description: "Order line items with pricing and shipping"
+        columns:
+          - name: L_ORDERKEY
+            description: "Foreign key to ORDERS"
+          - name: L_PARTKEY
+            description: "Foreign key to PART"
+          - name: L_SUPPKEY
+            description: "Foreign key to SUPPLIER"
+          - name: L_LINENUMBER
+            description: "Line number within the order"
+          - name: L_QUANTITY
+            description: "Quantity ordered"
+          - name: L_EXTENDEDPRICE
+            description: "Extended price"
+          - name: L_DISCOUNT
+            description: "Discount percentage"
+          - name: L_TAX
+            description: "Tax percentage"
+          - name: L_RETURNFLAG
+            description: "Return flag"
+          - name: L_LINESTATUS
+            description: "Line status"
+          - name: L_SHIPDATE
+            description: "Ship date"
+          - name: L_COMMITDATE
+            description: "Commit date"
+          - name: L_RECEIPTDATE
+            description: "Receipt date"
+          - name: L_SHIPINSTRUCT
+            description: "Shipping instructions"
+          - name: L_SHIPMODE
+            description: "Shipping mode"
+          - name: L_COMMENT
+            description: "Line item comment"
+
+      - name: REGION
+        description: "Region reference data"
+        columns:
+          - name: R_REGIONKEY
+            description: "Primary key of the region"
+          - name: R_NAME
+            description: "Region name"
+          - name: R_COMMENT
+            description: "Region comment"
+
+      - name: PART
+        description: "Part master data"
+        columns:
+          - name: P_PARTKEY
+            description: "Primary key of the part"
+          - name: P_NAME
+            description: "Part name"
+          - name: P_MFGR
+            description: "Manufacturer"
+          - name: P_BRAND
+            description: "Part brand"
+          - name: P_TYPE
+            description: "Part type"
+          - name: P_SIZE
+            description: "Part size"
+          - name: P_CONTAINER
+            description: "Container type"
+          - name: P_RETAILPRICE
+            description: "Retail price"
+          - name: P_COMMENT
+            description: "Part comment"
+
+      - name: PARTSUPP
+        description: "Part-supplier relationship with cost and availability"
+        columns:
+          - name: PS_PARTKEY
+            description: "Foreign key to PART"
+          - name: PS_SUPPKEY
+            description: "Foreign key to SUPPLIER"
+          - name: PS_AVAILQTY
+            description: "Available quantity"
+          - name: PS_SUPPLYCOST
+            description: "Supply cost"
+          - name: PS_COMMENT
+            description: "Part-supplier comment"
+
+      - name: SUPPLIER
+        description: "Supplier master data"
+        columns:
+          - name: S_SUPPKEY
+            description: "Primary key of the supplier"
+          - name: S_NAME
+            description: "Supplier name"
+          - name: S_ADDRESS
+            description: "Supplier address"
+          - name: S_NATIONKEY
+            description: "Foreign key to NATION"
+          - name: S_PHONE
+            description: "Supplier phone"
+          - name: S_ACCTBAL
+            description: "Account balance"
+          - name: S_COMMENT
+            description: "Supplier comment"

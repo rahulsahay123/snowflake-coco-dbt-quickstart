@@ -1,0 +1,156 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staged orders with renamed columns from TPCH ORDERS"
+    columns:
+      - name: order_key
+        description: "Primary key of the order"
+        tests:
+          - unique
+          - not_null
+      - name: customer_key
+        description: "Foreign key to customer"
+        tests:
+          - not_null
+      - name: order_status
+        description: "Order status flag"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['O', 'F', 'P']
+      - name: total_price
+        description: "Total price of the order"
+        tests:
+          - not_null
+      - name: order_date
+        description: "Date the order was placed"
+        tests:
+          - not_null
+
+  - name: stg_lineitem
+    description: "Staged line items with renamed columns from TPCH LINEITEM"
+    columns:
+      - name: order_key
+        description: "Foreign key to orders"
+        tests:
+          - not_null
+      - name: part_key
+        description: "Foreign key to part"
+        tests:
+          - not_null
+      - name: supplier_key
+        description: "Foreign key to supplier"
+        tests:
+          - not_null
+      - name: extended_price
+        description: "Extended price of the line item"
+        tests:
+          - not_null
+      - name: return_flag
+        description: "Return flag (R=returned, A=accepted, N=none)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['R', 'A', 'N']
+
+  - name: stg_part
+    description: "Staged parts with renamed columns from TPCH PART"
+    columns:
+      - name: part_key
+        description: "Primary key of the part"
+        tests:
+          - unique
+          - not_null
+      - name: brand
+        description: "Part brand"
+        tests:
+          - not_null
+      - name: part_type
+        description: "Part type"
+        tests:
+          - not_null
+
+  - name: stg_partsupp
+    description: "Staged part-supplier relationships from TPCH PARTSUPP"
+    columns:
+      - name: part_key
+        description: "Foreign key to part"
+        tests:
+          - not_null
+      - name: supplier_key
+        description: "Foreign key to supplier"
+        tests:
+          - not_null
+      - name: supply_cost
+        description: "Supply cost per unit"
+        tests:
+          - not_null
+
+  - name: stg_customer
+    description: "Staged customers with renamed columns from TPCH CUSTOMER"
+    columns:
+      - name: customer_key
+        description: "Primary key of the customer"
+        tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: "Customer name"
+        tests:
+          - not_null
+      - name: nation_key
+        description: "Foreign key to nation"
+        tests:
+          - not_null
+      - name: market_segment
+        description: "Customer market segment"
+        tests:
+          - not_null
+
+  - name: stg_nation
+    description: "Staged nations with renamed columns from TPCH NATION"
+    columns:
+      - name: nation_key
+        description: "Primary key of the nation"
+        tests:
+          - unique
+          - not_null
+      - name: nation_name
+        description: "Nation name"
+        tests:
+          - not_null
+      - name: region_key
+        description: "Foreign key to region"
+        tests:
+          - not_null
+
+  - name: stg_region
+    description: "Staged regions with renamed columns from TPCH REGION"
+    columns:
+      - name: region_key
+        description: "Primary key of the region"
+        tests:
+          - unique
+          - not_null
+      - name: region_name
+        description: "Region name"
+        tests:
+          - not_null
+
+  - name: stg_supplier
+    description: "Staged suppliers with renamed columns from TPCH SUPPLIER"
+    columns:
+      - name: supplier_key
+        description: "Primary key of the supplier"
+        tests:
+          - unique
+          - not_null
+      - name: supplier_name
+        description: "Supplier name"
+        tests:
+          - not_null
+      - name: nation_key
+        description: "Foreign key to nation"
+        tests:
+          - not_null

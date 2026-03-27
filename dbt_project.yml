@@ -1,0 +1,26 @@
+name: 'commerce_analytics'
+version: '1.0.0'
+profile: 'commerce_analytics'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  source_database: CUSTOM_DBT    # Change this if your database has a different name
+
+models:
+  commerce_analytics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    mart:
+      +materialized: table

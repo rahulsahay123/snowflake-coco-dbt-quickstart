@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: int_orders_enriched
+    description: "Orders enriched with customer, nation, and region attributes"
+    columns:
+      - name: order_key
+        description: "Primary key of the order"
+        tests:
+          - unique
+          - not_null
+      - name: market_segment
+        description: "Customer market segment"
+        tests:
+          - not_null
+      - name: region_name
+        description: "Region name"
+        tests:
+          - not_null
+
+  - name: int_customer_order_summary
+    description: "Per-customer order aggregation with tenure and spend"
+    columns:
+      - name: customer_key
+        description: "Primary key of the customer"
+        tests:
+          - unique
+          - not_null
+      - name: market_segment
+        description: "Customer market segment"
+        tests:
+          - not_null
+      - name: nation_name
+        description: "Customer nation"
+        tests:
+          - not_null
+      - name: total_orders
+        description: "Number of orders placed by customer"
+        tests:
+          - not_null
+      - name: total_spend
+        description: "Total amount spent by customer"
+        tests:
+          - not_null
+      - name: first_order_date
+        description: "Date of customer first order"
+        tests:
+          - not_null
+      - name: last_order_date
+        description: "Date of customer most recent order"
+        tests:
+          - not_null
+
+  - name: int_lineitem_part_supplier
+    description: "Line items enriched with part, partsupp, supplier, nation, region"
+    columns:
+      - name: order_key
+        description: "Foreign key to orders"
+        tests:
+          - not_null
+      - name: part_key
+        description: "Foreign key to part"
+        tests:
+          - not_null
+      - name: supplier_key
+        description: "Foreign key to supplier"
+        tests:
+          - not_null
+      - name: brand
+        description: "Part brand"
+        tests:
+          - not_null
+      - name: part_type
+        description: "Part type"
+        tests:
+          - not_null
+      - name: supplier_region
+        description: "Supplier region"
+        tests:
+          - not_null
+
+  - name: int_part_return_flags
+    description: "Return vs non-return aggregation per part and supplier"
+    columns:
+      - name: part_key
+        description: "Part key"
+        tests:
+          - not_null
+      - name: supplier_key
+        description: "Supplier key"
+        tests:
+          - not_null
+      - name: total_lineitems
+        description: "Total line items for this part-supplier"
+        tests:
+          - not_null
+      - name: return_rate
+        description: "Fraction of line items returned"
+        tests:
+          - not_null

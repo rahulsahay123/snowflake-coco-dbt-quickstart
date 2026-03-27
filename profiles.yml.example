@@ -1,0 +1,24 @@
+# ------------------------------------------------------------------
+# dbt Profile for Commerce Analytics Quickstart
+# ------------------------------------------------------------------
+# Copy this file to ~/.dbt/profiles.yml and fill in your values:
+#
+#   cp profiles.yml.example ~/.dbt/profiles.yml
+#
+# Then edit ~/.dbt/profiles.yml with your Snowflake credentials.
+# ------------------------------------------------------------------
+
+commerce_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: YOUR_ACCOUNT           # e.g. ABCDEFG-XY12345 (from Snowsight URL)
+      user: YOUR_USERNAME             # e.g. MYUSER
+      token: "YOUR_PAT_TOKEN"        # Programmatic Access Token (see README Step 1)
+      authenticator: programmatic_access_token
+      role: ACCOUNTADMIN
+      database: CUSTOM_DBT
+      warehouse: COMPUTE_WH
+      schema: DBT_ANALYTICS
+      threads: 4

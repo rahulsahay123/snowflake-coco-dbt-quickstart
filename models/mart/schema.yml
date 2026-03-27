@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: mart_revenue_by_segment
+    description: "Revenue aggregation by market segment and region"
+    columns:
+      - name: market_segment
+        description: "Customer market segment"
+        tests:
+          - not_null
+      - name: region_name
+        description: "Geographic region"
+        tests:
+          - not_null
+      - name: total_net_revenue
+        description: "Total net revenue (price * quantity * (1-discount))"
+        tests:
+          - not_null
+      - name: total_orders
+        description: "Total distinct orders"
+        tests:
+          - not_null
+      - name: avg_order_value
+        description: "Average order value"
+        tests:
+          - not_null
+
+  - name: mart_customer_lifetime_value
+    description: "Customer lifetime value metrics by nation and market segment"
+    columns:
+      - name: nation_name
+        description: "Customer nation"
+        tests:
+          - not_null
+      - name: market_segment
+        description: "Customer market segment"
+        tests:
+          - not_null
+      - name: total_customers
+        description: "Number of customers in cohort"
+        tests:
+          - not_null
+      - name: total_spend
+        description: "Total spend across all customers in cohort"
+        tests:
+          - not_null
+      - name: avg_customer_total_spend
+        description: "Average total spend per customer"
+        tests:
+          - not_null
+      - name: avg_orders_per_customer
+        description: "Average number of orders per customer"
+        tests:
+          - not_null
+
+  - name: mart_parts_profitability
+    description: "Parts profitability analysis by brand, type, ship mode, and region"
+    columns:
+      - name: brand
+        description: "Part brand"
+        tests:
+          - not_null
+      - name: part_type
+        description: "Part type"
+        tests:
+          - not_null
+      - name: ship_mode
+        description: "Shipping mode"
+        tests:
+          - not_null
+      - name: supplier_region
+        description: "Supplier region"
+        tests:
+          - not_null
+      - name: gross_revenue
+        description: "Gross revenue before costs"
+        tests:
+          - not_null
+      - name: net_profit
+        description: "Net profit after costs"
+        tests:
+          - not_null
+      - name: profit_margin_pct
+        description: "Profit margin as a percentage"
+        tests:
+          - not_null
+      - name: supply_chain_profit
+        description: "Profit from supply chain (revenue - supply cost * qty)"
+        tests:
+          - not_null
+      - name: total_orders
+        description: "Total distinct orders"
+        tests:
+          - not_null
+      - name: return_rate
+        description: "Rate of returned line items"
+        tests:
+          - not_null
+      - name: return_risk_score
+        description: "Composite return risk score"
+        tests:
+          - not_null
